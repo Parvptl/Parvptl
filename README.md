@@ -1,4 +1,4 @@
-<img src="assets/banner.svg" width="100%" alt="Parv Patel, machine learning engineer for vision and health signals. A pulse wave runs beneath the name.">
+<img src="assets/banner.svg" width="100%" alt="Parv Patel, machine learning engineer, from data to product. A pulse wave runs beneath the name.">
 
 I build models that hold up on data they haven't seen, then get them running on a server or a phone. I'm a final-year Data Science and Engineering student at **IIT Palakkad** (CGPA 8.42/10), and I've interned at **Accenture**.
 
@@ -74,4 +74,4 @@ I developed explainable ML workflows that score identity risk for an enterprise 
 
 ---
 
-**Hiring, or working on something in vision or health?** [Email me](mailto:parv4careers@gmail.com). I'd like to hear about it.
+**Hiring for an ML role, or have a hard problem to solve?** [Email me](mailto:parv4careers@gmail.com). I'd like to hear about it.
