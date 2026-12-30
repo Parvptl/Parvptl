@@ -1,129 +1,64 @@
-<h1 align="center">Hi, I'm Parv</h1>
+# Hi, I'm Parv Patel
 
-<p align="center">
-  <b>ML &amp; Backend Engineer</b><br>
-  I build the parts of ML systems that don't show up in the accuracy number —<br>
-  the pipelines, the services, and the infrastructure that has to hold up under real load.
-</p>
+**Machine learning engineer working on computer vision, health signals and explainable ML.**
 
-<p align="center">
-  <a href="https://parvpatel.me"><img src="https://img.shields.io/badge/Portfolio-parvpatel.me-0C0C0C?style=for-the-badge&logo=vercel&logoColor=D7E2EA" alt="Portfolio"></a>
-  <a href="https://www.linkedin.com/in/parvptl/"><img src="https://img.shields.io/badge/LinkedIn-7621B0?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-  <a href="mailto:parv4careers@gmail.com"><img src="https://img.shields.io/badge/Email-B600A8?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
-  <a href="https://leetcode.com/u/parv_ptl"><img src="https://img.shields.io/badge/LeetCode-BE4C00?style=for-the-badge&logo=leetcode&logoColor=white" alt="LeetCode"></a>
-</p>
+I'm a final-year B.Tech student in Data Science and Engineering at IIT Palakkad (CGPA 8.42/10, graduating June 2027). I like taking models past the notebook: testing them on data they haven't seen, then getting them to run on a server or a phone.
 
----
+**Open to full-time ML roles from mid-2027.**
 
-## About
+[Portfolio](https://parvpatel.me) · [LinkedIn](https://www.linkedin.com/in/parvptl/) · [LeetCode](https://leetcode.com/u/parv_ptl/) · [parv4careers@gmail.com](mailto:parv4careers@gmail.com)
 
-Final-year **B.Tech Data Science** student at **IIT Palakkad** (CGPA 8.34/10, graduating June 2027).
+## Selected work
 
-Most of my work sits at the seam between a model and a system that has to serve it — resumable preprocessing pipelines, inference services that validate their inputs, and migrations you can prove are correct rather than assume are. I care about the failure modes as much as the metrics.
+### [FireWatch-AI](https://github.com/Parvptl/FireWatch_AI): fire and smoke detection for CCTV
 
-**Open to full-time opportunities from 2027.**
+At night, headlights and wet roads look like fire to a detector. Our team of three retrained YOLO26n in stages and cut false positives on 6,275 held-out traffic-camera images **from 17.9% to 0.27%**. An alarm needs three detections within four seconds, and the pipeline runs at about 9× real time on a 32-core CPU.
 
----
+`PyTorch` `YOLO` `OpenCV` · [Report](https://github.com/Parvptl/FireWatch_AI/blob/main/report/REPORT.pdf)
 
-## What I'm building now
+### [DualForensics](https://github.com/Parvptl/deep-fake-detection): deepfake detection that shows its evidence
 
-**Hesor — PPG Vital-Sign Monitoring** · *Project Intern, IIT Palakkad · Apr 2026 – Present*
+A video classifier that combines spatial and temporal features, built in a team of four. It reaches **0.979 AUC** on held-out FaceForensics++ videos. Each verdict comes with Grad-CAM heatmaps and per-frame scores, so you can see which regions and frames drove it.
 
-A clinician-facing vitals platform, built end to end:
+`PyTorch` `EfficientNet` `Transformers` `FastAPI` `Docker` · [Live demo](https://deepfake.parvpatel.me)
 
-- Lifted blood-pressure classification out of a PyQt5 research app into a standalone **FastAPI** service — model loaded once at startup, every request validated with Pydantic so malformed IR/RED blocks are rejected before inference.
-- Each 5-second block resamples 500 Hz → 125 Hz, runs Chebyshev filtering and peak-onset feature extraction, and returns a three-class result with a finger-detection gate that skips blocks instead of guessing.
-- Wrote a **parity harness** that replays identical inputs through both the new service and the original implementation — so the migration was proven numerically equivalent, not assumed.
-- Built the **Expo/React Native** client streaming PPG at 500 Hz off an HC-05 sensor over Bluetooth Classic SPP via a custom Kotlin RFCOMM module, buffering in refs and flushing at 10 Hz to hold **60 FPS** on live waveform charts.
-- Implemented the signal-processing layer in TypeScript: DC removal, bandpass filtering, AMDF peak detection, and derived metrics (pulse rate, SpO₂, perfusion index, signal quality, HRV).
+### [Parkinson's motor subtype prediction](https://github.com/Parvptl/ppmi-subtype-progression)
 
----
+Predicts a patient's motor subtype at their next clinic visit from earlier visits, using 1,080 patients from the PPMI study. A hidden Markov model with 14 parameters reaches **83.7% accuracy and 0.86 AUC** on unseen patients. B.Tech project with three co-authors, presented as a poster at the CARE Conference 2026.
 
-## Featured Projects
+`Python` `Statistical modelling` · [Poster](https://github.com/Parvptl/ppmi-subtype-progression/blob/main/poster/CARE-26-081.pdf)
 
-### [DualForensics](https://github.com/Parvptl/DualForensics) — Deepfake Detection System
-`Python` `PyTorch` `OpenCV` `FastAPI` `Docker` · **AUC 0.9787**
+### [Financial sentiment forecasting](https://github.com/Parvptl/Financial_Sentiment_Forecasting)
 
-A video pipeline that turned ~7,000 raw videos into ~112,000 cropped faces, tracked by a JSON manifest so interrupted runs resume instead of reprocessing from scratch. Three-step fallback for face extraction (MTCNN → Haar cascade → center crop) so no video is silently dropped, and a 6:1 class imbalance handled with weighted sampling plus a matching weighted loss. Deployed as a Dockerized FastAPI service with upload validation, guaranteed temp-file cleanup, and a health endpoint that returns a clean 503 when weights fail to load.
+Fine-tuned DeBERTa-v3 to read sentiment per company in Indian financial news, with **92.5% accuracy** on 25,757 examples. We then tested whether that sentiment predicts returns, using strict chronological splits. It barely does: the best ROC-AUC was about 0.52. Joint work with Dev Mittal, advised by Dr. Abhinandan S P.
 
-### [Financial Sentiment Forecasting](https://github.com/Parvptl/Financial-Sentiment-Forecasting) — Entity-Aware Transformers
-`Python` `PyTorch` `Transformers` `XGBoost` `LightGBM` · **92%+ accuracy**
+`PyTorch` `DeBERTa` `XGBoost` `LightGBM`
 
-An end-to-end pipeline over 25K+ entity-level financial news instances. Fine-tuned DeBERTa-v3 for aspect-based sentiment, then decoupled feature extraction from modeling so the same feature set swaps across 6+ downstream models without retraining the transformer. Leakage-safe temporal aggregation using causally shifted rolling windows, with ablation studies and bootstrap significance testing.
+### More projects
 
-### [Max-Flow Hub](https://github.com/Parvptl/Max-Flow-Hub) — Network Flow Visualizer
-`JavaScript` `D3.js` · Ford-Fulkerson, Edmonds-Karp, and Push-Relabel implemented from scratch with step-through animation.
-
-### [NEXUS](https://github.com/Parvptl/NEXUS) — E-Commerce Analytics
-`Python` `Streamlit` `Scikit-Learn` · ML pipeline over 100K+ transactions: statistical inference, market basket analysis, customer segmentation.
-
-### [FinTrack](https://github.com/Parvptl/FinTrack) — Investment Management System
-`Flask` `PostgreSQL` · Full-stack portfolio management on a normalized schema with role-based access control and ACID-compliant transaction handling.
-
----
+- **[SHAP and LIME sensitivity](https://github.com/Parvptl/shap-lime-representation-sensitivity):** a controlled study of how binning one feature changes a model's explanations. Two-person project.
+- **[VitalScan](https://github.com/Parvptl/vitalscan):** estimates pulse rate from a 30-second fingertip video taken on a phone. Research prototype.
+- **[red_ppg](https://github.com/Parvptl/red_ppg):** ESP32 pulse oximeter firmware, with a monitoring website and an offline Android app. Research prototype.
+- **[Max-Flow Hub](https://github.com/Parvptl/maxflow_visualizer):** step-by-step visualizer for three maximum-flow algorithms. [Live demo](https://flow.parvpatel.me)
 
 ## Experience
 
-**Accenture** — Advanced Engineering Hub Intern · *Bengaluru · May 2026 – Jul 2026*
+**Project Intern, IIT Palakkad (PranaSense)** · Apr 2026 – Present<br>
+Building Hesor, an Android app that reads a PPG sensor over Bluetooth at 500 Hz and shows pulse rate, SpO₂, heart-rate variability and signal quality live. I moved the lab's existing blood-pressure classifier onto the phone, so it runs offline. The code is private.
 
-Contributed to an enterprise **Identity & Access Management** solution, implementing explainable ML pipelines for identity risk scoring and access governance. Engineered risk-scoring features and benchmarked ensemble models (XGBoost, LightGBM) to improve classification accuracy, carrying over feature engineering and explainability techniques from prior transformer-based forecasting work.
+**Advanced Engineering Hub Intern, Accenture** · May 2026 – Jul 2026<br>
+Developed explainable ML workflows that score identity risk for an enterprise access-management product. Engineered risk features and benchmarked XGBoost and LightGBM.
 
----
+## Highlights
 
-## Achievements
+- **Inter IIT Tech Meet 15.0:** silver medal, LPL Financial challenge
+- **Inter IIT Tech Meet 14.0:** 4th nationally, Genuity IO challenge
+- **Amazon ML Summer School 2026:** one of 3,000 selected from 134,421 applicants
+- **Flipkart GRiD 8.0:** semi-finalist
+- **The Integral Cup:** convener; led a 10-person team running a national contest for 2,000+ participants
 
-| | |
-|---|---|
-| **Amazon ML Summer School 2026** | Selected among 3,000 of 134,421 applicants — **top 2.2%** |
-| **Inter IIT Tech Meet 14.0** | **4th nationally** in the Genuity IO Challenge — GAN-based synthetic tabular data generator with topology-preserving losses |
-| **Flipkart GRiD 8.0** | Semi-Finalist |
-| **Ascent (Synapse) Hackathon** | Finalist — Scaler School of Technology |
-| **LeetCode** | 500+ problems solved |
+## Tools
 
----
-
-## Leadership
-
-**Convener — The Integral Cup** · *Nov 2025 – Present*
-Led cross-functional teams to execute a national-level academic competition across 26+ centres (IITs, BITS, IIITs, IISc, ISI), managing logistics, vendors, and operations at scale.
-
-**Fest Coordinator — Petrichor, IIT Palakkad** · *2025 – Jan 2026*
-Led end-to-end planning and logistics for IIT Palakkad's flagship inter-college cultural festival; coordinated 30+ events and cross-functional teams.
-
----
-
-## Tech
-
-**Languages**
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white)
-
-**ML & Deep Learning**
-
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white)
-![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
-
-CNNs · Transformers · Attention Mechanisms · Ensemble Methods · Feature Engineering · Statistical Inference
-
-**Backend & Systems**
-
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![React Native](https://img.shields.io/badge/React_Native-61DAFB?style=flat-square&logo=react&logoColor=black)
-
----
-
-<p align="center">
-  <b>Let's talk.</b><br>
-  I'm looking for challenging problems where rigorous engineering and ML come together.<br><br>
-  <a href="mailto:parv4careers@gmail.com">parv4careers@gmail.com</a> ·
-  <a href="https://www.linkedin.com/in/parvptl/">LinkedIn</a> ·
-  <a href="https://parvpatel.me">parvpatel.me</a>
-</p>
+**Languages:** Python, SQL, Java, TypeScript<br>
+**ML:** PyTorch, scikit-learn, XGBoost, LightGBM, OpenCV, Hugging Face Transformers<br>
+**Shipping:** FastAPI, Docker, React Native, PostgreSQL, Git
